@@ -2531,6 +2531,16 @@ html[data-pal=jr] .jr-sli:not(.on):not(.out){visibility:hidden}
 html[data-pal=jr] .jr-sl{contain:paint;clip-path:inset(0);isolation:isolate}
 html[data-pal=jr] .ann{isolation:isolate;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 html[data-pal=jr] .jr-sli{backface-visibility:hidden;will-change:auto}
+html:not(#z)[data-pal=jr] .cpf{overflow-x:hidden!important}
+html:not(#z)[data-pal=jr] .cdr{flex-wrap:nowrap;min-width:0}
+html:not(#z)[data-pal=jr] .cdr input{flex:1 1 0;min-width:0;width:100%;text-overflow:ellipsis}
+html:not(#z)[data-pal=jr] .cdr .btn{flex:none;white-space:nowrap}
+html:not(#z)[data-pal=jr] .cdr:has(#cartCdX:not([hidden])) #cartCdB{display:none}
+html:not(#z)[data-pal=jr] .cdr:has(#cartCdX:not([hidden])) input{background:rgba(26,127,55,.10);border-color:#1a7f37;font-weight:700;letter-spacing:.04em}
+html:not(#z)[data-pal=jr] .cpf .cdm.ok{margin:2px 0 4px;font-size:13px;text-align:left}
+html:not(#z)[data-pal=jr] .ctot .r{min-width:0;gap:10px}
+html:not(#z)[data-pal=jr] .ctot .r>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(#z)[data-pal=jr] .ctot .r>span:last-child{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3208,7 +3218,7 @@ const ym=o=>{const d=new Date(o.confirmed_at||o.created_at);return d.getFullYear
 async function loadOrders(){if(!sb)return;const{data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false});ordErr=!!error;orders=error?[]:data;await ppLoad();showTab(tab)}
 let PRE={};const PP=5;
 async function ppLoad(){try{const r=await sb.from('site_settings').select('value').eq('key','gx_prepaid').maybeSingle();PRE=r.data&&r.data.value&&typeof r.data.value==='object'&&!Array.isArray(r.data.value)?r.data.value:{}}catch(e){PRE={}}
-  orders.forEach(o=>{if(o.prepaid!==undefined)return;const q=PRE[o.id],t=Number(o.total)||0,mk=/Pago adelantado -5%/.test(o.customer||'');o.ppm=mk;o.prepaid=0;o.pp_amt=0;
+  orders.forEach(o=>{if(o.prepaid!==undefined)return;const q=PRE[o.id],t=Number(o.total)||0,mk=/Pago adelantado -5%/.test(o.customer||'');o.ppm=mk;if(mk)o.customer=(o.customer||'').replace(/\s*·?\s*Pago adelantado -5%/,'').trim()||null;o.prepaid=0;o.pp_amt=0;
     if(mk&&!(q&&q.rm)){o.prepaid=PP;o.pp_amt=Math.round(t/(1-PP/100)*PP/100)}
     else if(mk&&q&&q.rm){const n=Math.round(t/(1-PP/100));o.total=n;o.discount=Math.max(0,(Number(o.discount)||0)-(n-t))}
     else if(!mk&&q&&!q.rm){const n=Math.round(t*(1-(q.pct||PP)/100));o.prepaid=q.pct||PP;o.pp_amt=t-n;o.total=n;o.discount=(Number(o.discount)||0)+o.pp_amt}})}
@@ -3224,6 +3234,7 @@ let cdArr=null,cdGifts={},cdMsg='',cdLoaded=0,DLIST=[];
 const cdNorm=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const isRef=c=>!!c&&(c.why==='ref'||c.why==='venta');
 const cdTipo=c=>isRef(c)?'ref':(c.why||'otro');
+const cdExp=c=>!!(c&&c.at&&c.why!=='club'&&c.why!=='reward'&&c.why!=='ref'&&c.why!=='venta'&&Date.now()-new Date(c.at).getTime()>30*864e5);
 const cdList=o=>{const m=String(o.customer||'').match(/Cód\. ([A-Z0-9,-]+)/);return m?m[1].split(',').filter(Boolean):[]};
 const cdNew=arr=>{const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c;do{c='GX-'+Array.from({length:5},()=>AL[Math.floor(Math.random()*AL.length)]).join('')}while(arr.some(x=>cdNorm(x.c)===cdNorm(c)));return c};
 async function cdFetch(){if(!sb)return null;try{const g=await sb.from('site_settings').select('key,value').in('key',['gx_codes','gx_club_gifts']);if(g.error)return null;const m={};(g.data||[]).forEach(r=>m[r.key]=r.value);return{arr:Array.isArray(m.gx_codes)?m.gx_codes:[],gifts:m.gx_club_gifts&&typeof m.gx_club_gifts==='object'&&!Array.isArray(m.gx_club_gifts)?m.gx_club_gifts:{}}}catch(e){return null}}
@@ -3246,6 +3257,7 @@ $('cartCdB').addEventListener('click',async()=>{const m=$('cartCdM'),b=$('cartCd
   if(!r)return bad('No pudimos validar el cupón ahora. Escríbenos por WhatsApp y te ayudamos.');
   const c=r.arr.find(x=>cdNorm(x.c)===v&&!x.off&&!x.used);
   if(!c||(isRef(c)&&!REF.ON))return bad('Cupón no válido o ya no está disponible.');
+  if(cdExp(c))return bad('Cupón vencido: los cupones duran 1 mes. Escríbenos por WhatsApp y te ayudamos.');
   if(DLIST.some(x=>x.c===c.c))return bad('Ya aplicaste ese cupón.');
   const t=cdTipo(c);if((t==='ref'||t==='redes'||t==='reward')&&DLIST.some(x=>cdTipo(x)===t))return bad('Ya aplicaste un cupón de ese tipo.');
   DLIST.push({c:c.c,pct:isRef(c)?REF.FRIEND:(isNaN(Number(c.pct))?REF.PCT:Math.max(0,Math.min(REF.MAXD,Number(c.pct)))),why:c.why,phone:c.phone||''});cdSet();$('cartCd').value='';cartRender()});
@@ -3284,6 +3296,9 @@ async function cdConfirmAll(o){const out=[],r=await cdFetch();if(!r)return'';con
   if(dirty){const err=await cdSaveKey('gx_codes',arr);if(err)out.push('No se pudo guardar los cupones: '+err);else cdArr=arr}
   if(ph&&REF.ON){const g=await cdAuto(ph,ordName(o),o.code);if(g.c)out.push('Cupón para que el cliente refiera: '+g.c+'.')}
   return out.length?' '+out.join(' '):''}
+async function cdReleaseAll(o){const r=await cdFetch();if(!r)return'';const arr=r.arr.map(x=>({...x})),out=[];let dirty=false;
+  for(const cn of cdList(o)){const c=arr.find(x=>cdNorm(x.c)===cdNorm(cn));if(c&&c.used&&c.used.order===o.code){delete c.used;dirty=true;out.push(c.c)}}
+  if(!dirty)return'';const err=await cdSaveKey('gx_codes',arr);if(err)return' No se pudo liberar el cupón: '+err;cdArr=arr;return' El cupón '+out.join(', ')+' quedó libre otra vez.'}
 async function cdRefresh(){const r=await cdFetch();if(r){cdArr=r.arr;cdGifts=r.gifts;cdLoaded=1}else if(!cdLoaded){cdLoaded=-1}if(tab==='cod')rCod(1)}
 function rCod(skip){const T=$('tCod');if(!skip)cdRefresh();
   const arr=cdArr||[],why={redes:'Redes sociales',ref:'Referido (para compartir)',venta:'Referido (para compartir)',reward:'Premio por referir',club:'Solo Club',otro:'Otro'};
@@ -3294,8 +3309,8 @@ function rCod(skip){const T=$('tCod');if(!skip)cdRefresh();
   <div><button type="button" class="btn grn sm" data-ca="gen">Generar cupón</button></div></div>`+
   `<h3 style="margin:16px 0 6px">Cupones (${arr.length})</h3>`+
   (arr.length?arr.slice().reverse().map(c=>{const ref=isRef(c),uses=orders.filter(o=>o.status!=='cancelado'&&cdList(o).some(x=>cdNorm(x)===cdNorm(c.c)));
-    const st=c.off?'Desactivado':ref?(c.refs||[]).length+' referido(s)':c.why==='club'?'Activo':c.used?'Usado en '+c.used.order:uses.length?'En pedido '+uses.map(o=>o.code).join(', ')+' (sin confirmar)':'Disponible';
-    const cls=c.off||c.used?'cancelado':'confirmado';
+    const st=c.off?'Desactivado':ref?(c.refs||[]).length+' referido(s)':c.why==='club'?'Activo':c.used?'Usado en '+c.used.order:cdExp(c)?'Vencido (más de 1 mes)':uses.length?'En pedido '+uses.map(o=>o.code).join(', ')+' (sin confirmar)':'Disponible';
+    const cls=c.off||c.used||cdExp(c)?'cancelado':'confirmado';
     const msg=c.why==='reward'?'Hola'+(c.name?' '+c.name:'')+', ¡gracias por referir! Tienes '+c.pct+'% de descuento en tu próxima compra con el cupón '+c.c+'. Escríbelo en el carrito de la página antes de pedir.':ref?'Hola'+(c.name?' '+c.name:'')+', este es tu cupón para compartir: '+c.c+'. Tu amigo recibe '+REF.FRIEND+'% en su primera compra (y otro 10% si nos sigue en redes). Y tú recibes '+REF.PCT+'% en tu próxima compra cuando compre el primer amigo y '+REF.MAXR+'% con el segundo. Tu premio se queda guardado hasta que lo uses. Debe escribirlo en el carrito de la página.':'Hola'+(c.name?' '+c.name:'')+', tu cupón '+(CFG.STORE||'GORRAX')+' es '+c.c+(c.pct?' ('+c.pct+'% de descuento)':'')+'. Escríbelo en el carrito de la página antes de pedir.';
     const wl=c.phone?`https://wa.me/57${c.phone}?text=${encodeURIComponent(msg)}`:'';
     return `<div class="ord"><div style="display:flex;justify-content:space-between;gap:8px"><b style="letter-spacing:.06em">${esc(c.c)}</b><span class="st ${cls}">${esc(st)}</span></div><small>${isRef(c)?REF.FRIEND:c.pct}% · ${esc(why[c.why]||'')}${c.name?' · '+esc(c.name):''}${c.phone?' · '+esc(c.phone):''}${c.at?' · '+fd(c.at):''}</small>
@@ -3326,6 +3341,7 @@ $('tPed').onclick=async e=>{const f=e.target.dataset.f;if(f){pfil=f;rPed();retur
   if(error){say(error.message);e.target.disabled=false;return}
   await Promise.all([load(),loadOrders()]);const w=srv?'':await syncVars(o,prev,st);
   let gx='';if(st==='confirmado'&&o){try{gx=await cdConfirmAll(o)}catch(_){}}
+  if(st==='cancelado'&&prev==='confirmado'&&o){try{gx=await cdReleaseAll(o)}catch(_){}}
   if(w)say('Pedido actualizado, pero no se pudo ajustar el stock por talla/color: '+w+gx);else say('Pedido actualizado.'+gx,true);
   alist();showTab(tab)};
 let invCat='',invLow=false,invQ='';
@@ -4318,7 +4334,7 @@ $('cartC').onclick=()=>{$('cartC').hidden=true;$('cartCf').hidden=false};
 $('cartCn').onclick=()=>{$('cartCf').hidden=true;$('cartC').hidden=false};
 $('cartCy').onclick=()=>{cart=[];cSave();$('cartCf').hidden=true;cartRender();cOpen(false);cToast('Carrito vaciado')};
 $('cartW').addEventListener('click',()=>{const L=cart.map(cLine).filter(Boolean);if(!L.length)return;
-  const code=newCode(),{n,sub,tot,cd,pp}=cTot(L),nm=$('cartNm').value.trim(),cdt=DCODE?'Cód. '+DCODE.c:'';$('cartW').href=wa(cMsg(L,code));
+  const code=newCode(),{n,sub,tot,cd,pp}=cTot(L),nm=$('cartNm').value.trim(),cdt=DCODE?'Cód. '+DCODE.c+' -'+DCODE.pct+'%':'';$('cartW').href=wa(cMsg(L,code));
   saveOrder({code,type:'carrito',customer:((nm+(nm&&cdt?' · ':'')+cdt)||(pp?'Cliente web':''))+(pp?' · Pago adelantado -5%':'')||null,qty:n,items:L.flatMap(l=>l.it.t==='c'?l.ps.map((p,j)=>ordItem(p,l.it.parts[j].z,l.it.parts[j].col,l.it.q)):[ordItem(l.ps[0],l.it.z,l.it.col,l.it.q)]),subtotal:sub,discount:sub-tot,total:tot});setTimeout(()=>{cart=[];DCODE=null;PREPAY=false;$('cartCd').value='';cSave();$('cartNm').value='';cartRender();cOpen(false)},400)});
 $('catalogo').addEventListener('click',e=>{const a=e.target.closest('.card .cadd');if(!a||a.classList.contains('dis'))return;
   const c=a.closest('.card'),p=pBy(c.dataset.id),z=(c.querySelector('.sizes .on')||{dataset:{}}).dataset.s||'',col=(c.querySelector('.sw .on')||{dataset:{}}).dataset.col||'';
@@ -4364,7 +4380,7 @@ $('coB').addEventListener('submit',async e=>{e.preventDefault();
     CO.err='';$('coGo').disabled=true;$('coGo').textContent='Procesando…';await coPlace()}});
 $('coB').addEventListener('click',e=>{if(e.target.id==='coBk'){CO.s=1;CO.err='';coR()}if(e.target.id==='coDone')$('co').close()});
 async function coPlace(){if(CO.pm==='cod')PREPAY=false;const L=cart.map(cLine).filter(Boolean);if(!L.length)return;const{n,sub,tot,cd,pp,t0,ship}=cTot(L),d=CO.d,code=newCode(),pm=CO.pm,lab=(PM.find(m=>m[0]===pm)||[])[1]||pm;
-  const ord={code,type:'checkout',customer:d.name+(DCODE?' · Cód. '+DCODE.c:'')+(pp?' · Pago adelantado -5%':''),qty:n,items:oItems(L),subtotal:sub,discount:sub-tot,total:tot,payment_method:pm,checkout:{...d,free_shipping:cFree(L,t0),ship}};
+  const ord={code,type:'checkout',customer:d.name+(DCODE?' · Cód. '+DCODE.c+' -'+DCODE.pct+'%':'')+(pp?' · Pago adelantado -5%':''),qty:n,items:oItems(L),subtotal:sub,discount:sub-tot,total:tot,payment_method:pm,checkout:{...d,free_shipping:cFree(L,t0),ship}};
   $('cartNm').value=d.name;
   const msg=cMsg(L,code).replace(/\n¿Están disponibles\?$/,'')+`\nCelular: ${d.phone}\nEntrega: ${d.address}, ${d.city}, ${d.dept}${d.notes?'\nIndicaciones: '+d.notes:''}\nPago: ${lab}\n¿Me confirman disponibilidad y envío?`;
   await saveOrder(ord);
@@ -4380,6 +4396,7 @@ const POLS={
  cam:{t:'Cambios y garantía',h:()=>`<h4>Cambios por talla o color</h4><p>Puedes cambiar tu producto dentro de los ${POL.dias} días hábiles siguientes a la entrega, siempre que esté sin uso, con etiquetas y sujeto a disponibilidad. Escríbenos por ${wl('Hola, quiero hacer un cambio. Mi código de pedido es: ')} con tu código de pedido (empieza por GX-). El envío del cambio lo asume el cliente, salvo que el producto haya llegado equivocado o con defecto.</p><h4>Garantía</h4><p>Nuestra garantía cubre los imperfectos de costura (puntadas sueltas, costuras abiertas o defectos de fabricación en las costuras). No cubre daños por mal uso, accidentes, lavado inadecuado ni desgaste normal.</p><h4>Cómo reclamar</h4><ul><li>Escríbenos por WhatsApp con tu código de pedido.</li><li>Envíanos fotos o un video del problema.</li><li>Revisamos tu caso y, si aplica, lo reparamos, lo cambiamos o te reintegramos el dinero.</li></ul><p>Esto es adicional a los derechos que tienes como consumidor según la Ley 1480 de 2011.</p>`},
  qui:{t:'Quiénes somos',h:()=>`<p><b>${esc(CFG.STORE)}</b> es una tienda colombiana de gorras con estilo propio.</p><h4>Lo que hacemos</h4><p>Seleccionamos gorras de buena calidad, con visera plana, cortes cómodos y detalles que se notan, y las enviamos a todo el país.</p><h4>Lo que prometemos</h4><ul><li>Calidad garantizada: cubrimos imperfectos de costura.</li><li>Envío a toda Colombia con ${CFG.SHIP_DTO}% de descuento.</li><li>Atención directa por ${wl('Hola, quiero más información')}.</li></ul>`},
  dat:{t:'Política de datos',h:()=>`<h4>Quién es el responsable</h4><p>${esc(CFG.STORE)} es responsable del tratamiento de tus datos personales, conforme a la Ley 1581 de 2012. Contacto: ${wl('Hola, tengo una consulta sobre mis datos personales')}.</p><h4>Qué datos usamos</h4><p>Tu nombre (opcional), el detalle de tu pedido (productos, tallas, colores y valor) y el número de WhatsApp desde el que nos escribes. Si compras con «Finalizar compra», también tu celular, correo y dirección de entrega. Los datos de tarjeta nunca pasan por esta página.</p><h4>Para qué los usamos</h4><p>Solo para gestionar tu pedido, la entrega, los cambios y la garantía, y para contactarte sobre ellos. No vendemos ni compartimos tus datos con terceros para publicidad.</p><h4>Dónde se guardan</h4><p>Los pedidos se guardan en un servicio de base de datos en la nube al que solo accede el administrador de la tienda. Tu carrito se guarda en tu propio navegador y no sale de tu dispositivo hasta que envías el pedido. Esta página no usa cookies de publicidad ni de seguimiento.</p><h4>Tus derechos</h4><p>Puedes conocer, actualizar, rectificar y pedir la eliminación de tus datos, o revocar tu autorización, escribiéndonos por WhatsApp.</p>`}};
+{const _h=POLS.env.h;POLS.env.h=()=>_h()+`<h4>Cupones y descuentos</h4><p>Los cupones son válidos por <b>un mes</b> desde la fecha en que te lo entregamos; después vencen. Cada cupón se puede usar una sola vez. El descuento del 5% por pago adelantado aplica cuando pagas antes del envío (Nequi, Bancolombia o transferencia) y no aplica en contraentrega.</p>`}
 document.querySelectorAll('[data-pol]').forEach(b=>b.onclick=()=>{const p=POLS[b.dataset.pol];$('polT').textContent=p.t;$('polB').innerHTML=p.h();$('pol').showModal()});
 $('polX').onclick=()=>$('pol').close();$('pol').addEventListener('click',e=>{if(e.target===$('pol'))$('pol').close()});
 /* Los banners solo animan cuando se ven (así siempre arrancan desde cero y sincronizados) */
