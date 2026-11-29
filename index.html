@@ -4516,7 +4516,7 @@ function jrAnnRun(){clearInterval(window.jrAnnT);(window.jrAnnTs||[]).forEach(cl
   document.querySelectorAll('.jr-sl.rot').forEach((W,j)=>{const tick=()=>{if(W.matches(':hover')||document.hidden||!W.offsetParent)return;const S=[...W.children];if(S.length<2)return;
     let k=S.findIndex(e=>e.classList.contains('on'));if(k<0)k=0;const o=S[k],n=S[(k+1)%S.length];o.classList.remove('on');o.classList.add('out');n.classList.add('on');
     setTimeout(()=>{o.classList.add('nt');o.classList.remove('out');void o.offsetWidth;o.classList.remove('nt')},650)};
-    setTimeout(()=>window.jrAnnTs.push(setInterval(tick,2000)),j*900)})}
+    setTimeout(()=>window.jrAnnTs.push(setInterval(tick,3000)),j*1000)})}
 const jrOff=()=>(($('ann')||{}).offsetHeight||0)+((document.querySelector('.top')||{}).offsetHeight||0)-6;
 const jrTo=el=>{if(el)scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-jrOff()),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const JR_PH={planas:['img/plana_portada.webp']};
