@@ -2477,6 +2477,23 @@ html:not(#z)[data-pal=jr] .cph{padding:12px 20px!important}
 #qv .qvde[hidden]{display:none}
 #qv .qvw{width:100%;height:48px;border:0;border-radius:999px;background:#1fa855;color:#fff;font:600 16px var(--fb,inherit),sans-serif;cursor:pointer}#qv .qvw:hover{filter:brightness(1.08)}#qv .qvw:disabled{opacity:.45;cursor:not-allowed}
 #qv .qvc{margin-top:0}#qv .qvde+.qva{margin-top:auto}
+html:not(#z)[data-pal=jr] .card .ph .qb.qc{width:36px!important;height:36px!important;border:0!important;border-radius:50%!important;background:var(--chip)!important;color:var(--ink)!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
+html:not(#z)[data-pal=jr] .card .ph .qb.qc:hover{background:var(--btn)!important;color:var(--btnx)!important}
+html:not(#z)[data-pal=jr] .card .ph .qb.qc svg{width:21px!important;height:21px!important}
+@media(max-width:700px){html:not(#z)[data-pal=jr] .card .ph .qb.qc{width:30px!important;height:30px!important}html:not(#z)[data-pal=jr] .card .ph .qb.qc svg{width:18px!important;height:18px!important}}
+html:not(#z)[data-pal=jr] #cartCdM:empty,html:not(#z)[data-pal=jr] .cdm:empty{display:none!important;min-height:0!important;margin:0!important}
+html:not(#z)[data-pal=jr] .cdr{margin:2px 0 0}
+html:not(#z)[data-pal=jr] .cpf{padding-top:8px!important;gap:8px!important}
+html:not(#z)[data-pal=jr] .ctot .r.dsc{color:#1a7f37;font-weight:600}
+html:not(#z)[data-pal=jr] .ctot .r.shp,html:not(#z)[data-pal=jr] .cos .r.shp{font-weight:600}
+html:not(#z)[data-pal=jr] .r.shp.free b{background:#1a7f37;color:#fff;border-radius:999px;padding:2px 10px;font-size:12.5px;letter-spacing:.3px}
+html:not(#z)[data-pal=jr] .cos .r.dsc{color:#1a7f37;font-weight:600}
+html:not(#z)[data-pal=jr] .ctot .tt{margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-weight:700!important;font-size:19px!important}
+html:not(#z)[data-pal=jr] .ctot .sav{margin-top:6px;text-align:center;background:rgba(26,127,55,.12);color:#1a7f37;border-radius:8px;padding:6px 8px;font-size:13.5px;font-weight:600}
+html[data-theme=dark]:not(#z)[data-pal=jr] .ctot .r.dsc,html[data-theme=dark]:not(#z)[data-pal=jr] .cos .r.dsc,html[data-theme=dark]:not(#z)[data-pal=jr] .ctot .sav{color:#5fd68a}
+html[data-theme=dark]:not(#z)[data-pal=jr] .r.shp.free b{background:#2e9d57}
+html[data-theme=dark]:not(#z)[data-pal=jr] .ctot .sav{background:rgba(95,214,138,.14)}
+#qv{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -4228,7 +4245,7 @@ function cMsg(L,code){const{sub,tot,cd,pp,t0,ship}=cTot(L),nm=$('cartNm').value.
     return `${i+1}) *${l.name}*${l.it.z?' - Talla: '+l.it.z:''}${l.it.col?' - Color: '+l.it.col:''} × ${q} = ${money(l.unit*q)}`}).join('\n')+(sub>tot?`\nSubtotal: ${money(sub)}`:'')+(sub>t0?`\nDescuento combos: -${money(sub-t0)}`:'')+(DCODE?`\nCupón ${DCODE.c}${cd?` (${DCODE.pct}%): -${money(cd)}`:' (Club)'}`:'')+(pp?`\nPago adelantado (-${PP}%): -${money(pp)}`:'')+`${ship?`\nEnvío: ${money(ship)}${ship<CFG.SHIP_FULL?' ('+CFG.SHIP_DTO+'% de descuento sobre '+money(CFG.SHIP_FULL)+')':''}`:'\nEnvío: GRATIS'}\n*Total a pagar: ${money(tot+ship)}*${code?'\nPedido: '+code:''}${nm?'\nNombre: '+nm:''}\n¿Están disponibles?`}
 const cFee=()=>Math.round((CFG.SHIP_FULL||0)*(100-(CFG.SHIP_DTO||0))/100); const cShip=n=>n>=(CFG.SHIP_MINQ||1)?cFee():(CFG.SHIP_FULL||0);
 const cFree=L=>{try{const n=(L||[]).reduce((t,l)=>t+l.it.q,0),m=CFG.SHIP_FREE_MINQ||0;return n>0&&((m>0&&n>=m)||(L||[]).some(l=>l.ps&&l.ps[0]&&slug(l.ps[0].category)==='combos'))}catch(e){return false}};
-const shipHtml=L=>{const fr=cFree(L),f=fr?0:cShip((L||[]).reduce((t,l)=>t+l.it.q,0));return '<div class="r"><span>Envío (flete promedio)</span><span>'+(f<CFG.SHIP_FULL?'<s>'+money(CFG.SHIP_FULL)+'</s> ':'')+'<b>'+(fr?'GRATIS':money(f))+'</b></span></div>'};
+const shipHtml=L=>{const fr=cFree(L),f=fr?0:cShip((L||[]).reduce((t,l)=>t+l.it.q,0));return '<div class="r shp'+(fr?' free':'')+'"><span>Envío</span><span>'+(f<CFG.SHIP_FULL?'<s>'+money(CFG.SHIP_FULL)+'</s> ':'')+'<b>'+(fr?'GRATIS':money(f))+'</b></span></div>'};
 function shipHint(L){const n=(L||[]).reduce((t,l)=>t+l.it.q,0),m=CFG.SHIP_MINQ||1,f=CFG.SHIP_FREE_MINQ||0,d=CFG.SHIP_DTO||0,pl=k=>k+' producto'+(k>1?'s':'');
   if(!n)return null;
   if(cFree(L))return{st:3,msg:'¡Felicidades! Tu envío es GRATIS',sh:'Agregado · ¡tu envío es GRATIS!',pct:100};
@@ -4243,7 +4260,7 @@ function cartRender(){
   const L=cart.map(cLine).filter(Boolean),{n,sub,tot,cd,pp,t0,ship}=cTot(L);
   ['cartN','cartNf'].forEach(id=>{$(id).textContent=n;$(id).hidden=!n});
   $('cartL').innerHTML=L.length?L.map((l,i)=>`<div class="ci"><span class="cimg">${l.img?`<img src="${esc(l.img)}" alt="">`:''}</span><div><b>${esc(l.name)}</b><small>${l.sub}</small><div class="cq"><button type="button" data-cq="-1" data-i="${i}" aria-label="Menos">−</button><span>${l.it.q}</span><button type="button" data-cq="1" data-i="${i}" aria-label="Más"${l.it.q>=l.max?' disabled':''}>+</button><button type="button" class="cx" data-cx="${i}">Quitar</button></div></div><div class="cp">${l.unit<l.list?`<s>${money(l.list*l.it.q)}</s>`:''}<b>${money(l.unit*l.it.q)}</b></div></div>`).join(''):'<p class="desc" style="padding:28px 0;text-align:center">Tu carrito está vacío.<br>Agrega productos con «Agregar al carrito».</p>';
-  $('cartT').innerHTML=L.length?(sub>tot?`<div class="r"><span>Subtotal</span><span>${money(sub)}</span></div>`:'')+(sub>t0?`<div class="r"><span>Descuento combos</span><span>-${money(sub-t0)}</span></div>`:'')+(cd?`<div class="r"><span>Cupón ${esc(DCODE.c)} (${DCODE.pct}%)</span><span>-${money(cd)}</span></div>`:'')+(pp?`<div class="r"><span>Pago adelantado (−${PP}%)</span><span>-${money(pp)}</span></div>`:'')+shipHtml(L,t0)+`<label class="ppk"><input type="checkbox" id="cartPP"${PREPAY?' checked':''}><span><b>Pago por adelantado: −${PP}% en tus gorras</b></span></label><div class="r tt"><span>Total</span><span>${money(tot+ship)}</span></div>`:'';
+  $('cartT').innerHTML=L.length?(sub>tot?`<div class="r"><span>Subtotal</span><span>${money(sub)}</span></div>`:'')+(sub>t0?`<div class="r dsc"><span>Descuento combos</span><span>-${money(sub-t0)}</span></div>`:'')+(cd?`<div class="r dsc"><span>Cupón ${esc(DCODE.c)} (${DCODE.pct}%)</span><span>-${money(cd)}</span></div>`:'')+(pp?`<div class="r dsc"><span>Pago adelantado (−${PP}%)</span><span>-${money(pp)}</span></div>`:'')+shipHtml(L,t0)+`<label class="ppk"><input type="checkbox" id="cartPP"${PREPAY?' checked':''}><span><b>Pago por adelantado: −${PP}% en tus gorras</b></span></label><div class="r tt"><span>Total</span><span>${money(tot+ship)}</span></div>${(()=>{const sv=sub-tot+(ship<CFG.SHIP_FULL?CFG.SHIP_FULL-ship:0);return sv>0?`<div class="sav">Estás ahorrando ${money(sv)}</div>`:''})()}`:'';
   shipBar(L);
   $('cartW').classList.toggle('dis',!L.length);$('cartK').classList.toggle('dis',!L.length);$('cartC').hidden=!L.length||!$('cartCf').hidden;if(!L.length)$('cartCf').hidden=true;
   if(L.length)$('cartW').href=wa(cMsg(L,''));else $('cartW').removeAttribute('href');cdUI()}
@@ -4277,7 +4294,7 @@ let CO={s:1,d:{},pm:'',err:''};
 const isMed=d=>/^(medellin|envigado|itagui|bello)\b/.test(String((d&&d.city)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim());
 const pmL=()=>PM.slice();
 const coL=()=>{cartRender();return cart.map(cLine).filter(Boolean)};
-const coSum=L=>{const{sub,tot,cd,pp,t0,ship}=cTot(L);return `<aside class="cos"><b>Tu pedido</b>${L.map(l=>`<div class="ci"><span class="cimg">${l.img?`<img src="${esc(l.img)}" alt="">`:''}</span><div><b>${esc(l.name)}</b><small>${l.sub}</small><small>Cant. ${l.it.q}</small></div><div class="cp"><b>${money(l.unit*l.it.q)}</b></div></div>`).join('')}${sub>t0?`<div class="r"><span>Descuento combos</span><span>-${money(sub-t0)}</span></div>`:''}${cd?`<div class="r"><span>Cupón ${esc(DCODE.c)} (${DCODE.pct}%)</span><span>-${money(cd)}</span></div>`:''}${pp?`<div class="r"><span>Pago adelantado (−${PP}%)</span><span>-${money(pp)}</span></div>`:''}<div class="r"><span>Envío (flete promedio)</span><span>${ship?`${ship<CFG.SHIP_FULL?`<s>${money(CFG.SHIP_FULL)}</s> `:''}<b>${money(ship)}</b>`:'<b style="color:var(--wa)">GRATIS</b>'}</span></div><div class="r tt"><span>Total</span><span>${money(tot+ship)}</span></div></aside>`};
+const coSum=L=>{const{sub,tot,cd,pp,t0,ship}=cTot(L);return `<aside class="cos"><b>Tu pedido</b>${L.map(l=>`<div class="ci"><span class="cimg">${l.img?`<img src="${esc(l.img)}" alt="">`:''}</span><div><b>${esc(l.name)}</b><small>${l.sub}</small><small>Cant. ${l.it.q}</small></div><div class="cp"><b>${money(l.unit*l.it.q)}</b></div></div>`).join('')}${sub>t0?`<div class="r dsc"><span>Descuento combos</span><span>-${money(sub-t0)}</span></div>`:''}${cd?`<div class="r dsc"><span>Cupón ${esc(DCODE.c)} (${DCODE.pct}%)</span><span>-${money(cd)}</span></div>`:''}${pp?`<div class="r dsc"><span>Pago adelantado (−${PP}%)</span><span>-${money(pp)}</span></div>`:''}<div class="r shp${ship?'':' free'}"><span>Envío</span><span>${ship?`${ship<CFG.SHIP_FULL?`<s>${money(CFG.SHIP_FULL)}</s> `:''}<b>${money(ship)}</b>`:'<b style="color:var(--wa)">GRATIS</b>'}</span></div><div class="r tt"><span>Total</span><span>${money(tot+ship)}</span></div></aside>`};
 const coSteps=n=>`<div class="cst">${['Entrega','Pago','Listo'].map((t,i)=>`<span class="${i+1===n?'on':''}">${i+1}. ${t}</span>`).join('')}</div>`;
 function coR(){const L=coL(),d=CO.d,v=k=>esc(d[k]||'');
   if(CO.s===3){const m=CO.m;$('coB').innerHTML=coSteps(3)+`<div class="cok"><h3>¡Pedido recibido!</h3><div class="cd2">${esc(m.code)}</div><p>Total: <b>${money(m.tot)}</b> · ${esc(m.pay)}</p><p class="desc" style="white-space:pre-line">${esc(m.info)}</p><a class="btn grn" target="_blank" rel="noopener" href="${wa(m.msg)}">Enviar mi pedido por WhatsApp</a><button type="button" class="btn ghost sm" id="coDone">Seguir comprando</button></div>`;return}
@@ -4816,7 +4833,7 @@ $('tRes').addEventListener('click',async e=>{const b=e.target.closest('[data-rv]
 /* ===== Efecto "vuela al carrito" + Vista rápida (solo PC) ===== */
 (function(){
 const $q=id=>document.getElementById(id);
-document.addEventListener('click',e=>{const t=e.target.closest('.card .qc,#lbC,#qvC');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('button,a,[role=button],.btn');if(!t||t.closest('#cartL'))return;
   window.__flyT=Date.now();window.__flySrc=t.querySelector('svg')||t},true);
 window.flyToCart=function(it){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -4858,7 +4875,9 @@ function qvBuild(){if(qvEl)return;
   $q('qvC').onclick=()=>{const p=QV.p;if(!p||!isAv(p))return;const z=QV.z||'',col=QV.c||'';
     if(cartAdd({t:'p',id:p.id,z,col,q:QV.q||1})){QV.q=1;if(left(p,z||null,col||null)<=0){const nx=lbNext(p,z||null,col||null);if(nx){QV.z=nx.z;QV.c=nx.c}}}
     qvOpts()};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qvEl&&!qvEl.hidden)qvClose()})}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qvEl&&!qvEl.hidden)qvClose()});
+  document.addEventListener('wheel',e=>{if(qvEl&&!qvEl.hidden&&!qvEl.contains(e.target))e.preventDefault()},{passive:false});
+  qvEl.addEventListener('wheel',e=>{const el=qvEl;if(el.scrollHeight<=el.clientHeight+1||(e.deltaY<0&&el.scrollTop<=0)||(e.deltaY>0&&el.scrollTop+el.clientHeight>=el.scrollHeight-1))e.preventDefault()},{passive:false})}
 function qvImg(){const A=imgs(QV.p),i=$q('qvI');i.src=A[QV.k]||A[0]||'';i.style.visibility=(A[QV.k]||A[0])?'visible':'hidden';
   $q('qvTh').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('a',j===QV.k));qvEl.querySelector('.qvm').classList.toggle('one',A.length<2)}
 function qvOpts(){const p=QV.p,hv=hasVar(p),hc=hasColors(p),sz=pSizes(p),zOk=z=>!hv||left(p,z,null)>0;
@@ -4873,9 +4892,9 @@ window.qvOpen=function(id){if(!pcOK())return false;const p=products.find(x=>Stri
   $q('qvN').textContent=p.name||'';{let t='';try{t=p.description?descText(p.description):''}catch(_){}$q('qvDe').textContent=t;$q('qvDe').hidden=!t}
   $q('qvP').innerHTML='<span class="price">'+money(p.price)+(d?'<span class="old">'+money(p.compare_price)+'</span><span class="save">-'+d+'%</span>':'')+'</span>';
   $q('qvTh').innerHTML=A.length>1?A.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Foto '+(k+1)+'"><img src="'+esc(u)+'" alt="" draggable="false"></button>').join(''):'';
-  qvImg();qvOpts();qvBd.hidden=false;qvEl.hidden=false;document.body.style.overflow='hidden';
+  qvImg();qvOpts();qvBd.hidden=false;qvEl.hidden=false;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
   requestAnimationFrame(()=>{qvBd.classList.add('on');qvEl.classList.add('on')});setTimeout(()=>{try{$q('qvC').focus({preventScroll:true})}catch(_){}} ,30);return true};
-function qvClose(){if(!qvEl||qvEl.hidden)return;qvBd.classList.remove('on');qvEl.classList.remove('on');qvBd.hidden=true;qvEl.hidden=true;if(!$q('cartP').classList.contains('open'))document.body.style.overflow=''}
+function qvClose(){if(!qvEl||qvEl.hidden)return;qvBd.classList.remove('on');qvEl.classList.remove('on');qvBd.hidden=true;qvEl.hidden=true;document.documentElement.style.overflow='';if(!$q('cartP').classList.contains('open'))document.body.style.overflow=''}
 $q('catalogo').addEventListener('click',e=>{const b=e.target.closest('.vr');if(!b)return;e.stopImmediatePropagation();e.preventDefault();if(!qvOpen(b.dataset.id))lbOpen(b.dataset.id)},true);
 })();
 </script>
