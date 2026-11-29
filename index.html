@@ -2527,6 +2527,10 @@ html:not(#z):not(#y)[data-pal=jr] #ct.add.show .cts{animation:ctSp .9s ease-out 
 @keyframes ctGift{0%,100%{rotate:0deg}20%{rotate:-16deg}40%{rotate:14deg}60%{rotate:-9deg}80%{rotate:5deg}}
 @keyframes ctSp{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1) rotate(150deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){html:not(#z):not(#y)[data-pal=jr] #ct.add.show,html:not(#z):not(#y)[data-pal=jr] #ct.add.show .ctg,html:not(#z):not(#y)[data-pal=jr] #ct.add.show .cts{animation:none}}
+html[data-pal=jr] .jr-sli:not(.on):not(.out){visibility:hidden}
+html[data-pal=jr] .jr-sl{contain:paint;clip-path:inset(0);isolation:isolate}
+html[data-pal=jr] .ann{isolation:isolate;transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+html[data-pal=jr] .jr-sli{backface-visibility:hidden;will-change:auto}
 </style>
 </head>
 <body>
@@ -4519,11 +4523,11 @@ function jrAnn(){const P=CFG.PAY||{},I=d=>'<svg viewBox="0 0 24 24" fill="none" 
    ok:I('<path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
    wa:I('<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c.5 2.3 2.2 4 4.5 4.8"/>')};
   const F=[[IC.env,'Envíos gratis','desde 3 gorras'],[IC.env,'Ahorra 50% del envío','llevando 2 gorras']],
-   A=[[IC.dto,'10% de descuento','si nos sigues en redes'],[IC.gift,'Tu opinión tiene premio','cuéntanos qué tal tu gorra'],[IC.sw,'Cambios fáciles','5 días hábiles']],
-   B=[P.cod!==false?[IC.cod,'Pago contra entrega','en toda Colombia']:[IC.wa,'Atención por WhatsApp','te respondemos rápido'],[IC.ok,'Garantía en costuras','compra tranquilo'],[IC.wa,'Atención por WhatsApp','te respondemos rápido']];
+   A=[[IC.dto,'10% de descuento','si nos sigues en redes'],[IC.gift,'Tu opinión tiene premio','cuéntanos qué tal tu gorra'],[IC.dto,'5% extra','si pagas por Nequi o transferencia']],
+   B=[[IC.cod,'Pago contra entrega','en toda Colombia'],[IC.wa,'Atención por WhatsApp','te respondemos rápido']];
   const sl=(L,c)=>`<div class="jr-sl ${c}" aria-live="off">${L.map((x,i)=>`<div class="jr-sli${i?'':' on'}"><i>${x[0]}</i><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('')}</div>`;
-  const all=[...F,...A,...B.filter((x,i)=>!(i===2&&P.cod===false))];
-  return `<div class="jr-an">${sl(F,'rot lf')}${sl(A,'rot')}${sl(B.filter((x,i)=>!(i===2&&P.cod===false)),'rot')}${sl(all,'rot m')}</div>`}
+  const all=[...F,...A,...B];
+  return `<div class="jr-an">${sl(F,'rot lf')}${sl(A,'rot')}${sl(B,'rot')}${sl(all,'rot m')}</div>`}
 function jrAnnRun(){clearInterval(window.jrAnnT);(window.jrAnnTs||[]).forEach(clearInterval);window.jrAnnTs=[];
   document.querySelectorAll('.jr-sl.rot').forEach((W,j)=>{const tick=()=>{if(W.matches(':hover')||document.hidden||!W.offsetParent)return;const S=[...W.children];if(S.length<2)return;
     let k=S.findIndex(e=>e.classList.contains('on'));if(k<0)k=0;const o=S[k],n=S[(k+1)%S.length];o.classList.remove('on');o.classList.add('out');n.classList.add('on');
