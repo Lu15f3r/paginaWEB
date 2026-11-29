@@ -4521,10 +4521,10 @@ function jrAnn(){const P=CFG.PAY||{},I=d=>'<svg viewBox="0 0 24 24" fill="none" 
    gift:I('<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-2.5 0-4-1-4-2.5S9.5 3 12 8c2.5-5 4-3.5 4-2.5S14.5 8 12 8z"/>'),
    sw:I('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'),
    ok:I('<path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
-   wa:I('<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/><path d="M9 9.5c.5 2.3 2.2 4 4.5 4.8"/>')};
+   lock:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1"/>')};
   const F=[[IC.env,'Envíos gratis','desde 3 gorras'],[IC.env,'Ahorra 50% del envío','llevando 2 gorras']],
-   A=[[IC.dto,'10% de descuento','si nos sigues en redes'],[IC.gift,'Tu opinión tiene premio','cuéntanos qué tal tu gorra'],[IC.dto,'5% extra','si pagas por Nequi o transferencia']],
-   B=[[IC.cod,'Pago contra entrega','en toda Colombia'],[IC.wa,'Atención por WhatsApp','te respondemos rápido']];
+   A=[[IC.dto,'10% de descuento','si nos sigues en redes'],[IC.dto,'5% extra','si pagas por adelantado']],
+   B=[[IC.cod,'Pago contra entrega','en toda Colombia'],[IC.gift,'Premiamos tu fidelidad','recibe un obsequio en tu próxima compra']];
   const sl=(L,c)=>`<div class="jr-sl ${c}" aria-live="off">${L.map((x,i)=>`<div class="jr-sli${i?'':' on'}"><i>${x[0]}</i><b>${esc(x[1])}</b><span>${esc(x[2])}</span></div>`).join('')}</div>`;
   const all=[...F,...A,...B];
   return `<div class="jr-an">${sl(F,'rot lf')}${sl(A,'rot')}${sl(B,'rot')}${sl(all,'rot m')}</div>`}
