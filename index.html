@@ -2498,6 +2498,7 @@ html:not(#z)[data-pal=jr] .cpx{display:flex;align-items:center;justify-content:s
 html:not(#z)[data-pal=jr] .cpx .jr-secure{margin:0;flex:none}
 html:not(#z)[data-pal=jr] .cpx #cartC{margin:0}
 html:not(#z)[data-pal=jr] .cpx .ccf{flex:1 1 100%}
+html:not(#z)[data-pal=jr] .cpx{justify-content:center!important;gap:16px!important}
 </style>
 </head>
 <body>
@@ -3891,8 +3892,8 @@ async function moveProd(id,dir){
   if(dir==='top'){g.splice(g.indexOf(String(id)),1);g.unshift(String(id))}
   else if(dir==='bottom'){g.splice(g.indexOf(String(id)),1);g.push(String(id))}
   else{const j=dir==='up'?i-1:i+1;if(j<0||j>=vis.length){alist();return}const a=g.indexOf(String(id)),b=g.indexOf(vis[j]);[g[a],g[b]]=[g[b],g[a]]}
-  await saveOrder(g)}
-async function saveOrder(g){
+  await saveProdOrder(g)}
+async function saveProdOrder(g){
   const byId=Object.fromEntries(products.map(p=>[String(p.id),p]));
   if(DEMO){products=g.map(k=>byId[k]);render();alist();return}
   const ups=[];g.forEach((k,n)=>{const v=(n+1)*10;if(Number(byId[k].sort_order)!==v)ups.push(sb.from('products').update({sort_order:v}).eq('id',byId[k].id))});
@@ -3907,7 +3908,7 @@ async function saveOrder(g){
   L.addEventListener('drop',async e=>{if(!dId)return;const r=e.target.closest('.row[data-id]');e.preventDefault();const id=dId;dId=null;if(!r||r.dataset.id===id){clr();return}
     const b=r.getBoundingClientRect(),after=e.clientY>=b.top+b.height/2,tid=r.dataset.id;clr();
     const g=products.map(p=>String(p.id));g.splice(g.indexOf(String(id)),1);const t=g.indexOf(String(tid));g.splice(after?t+1:t,0,String(id));
-    await saveOrder(g)});
+    await saveProdOrder(g)});
   L.addEventListener('dragend',()=>{dId=null;clr()})})();
 /* ===== Descripción con formato (negrita, cursiva, viñetas) ===== */
 (()=>{const pd=$('pd'),pde=$('pde'),vd=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
@@ -4203,13 +4204,14 @@ const VF={lines:[]},vfSay=(t,ok)=>{$('vfM').style.color=ok?'#128c4a':'#c62828';$
 function vfOpen(){VF.lines=[];$('vfN').value='';$('vfT').value='';$('vfG').checked=true;$('vfPP').checked=false;$('vfQ').value=1;vfSay('');$('vfP').innerHTML=products.filter(isAv).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${money(p.price)}</option>`).join('');vfOpt();vfR();$('vf').showModal()}
 function vfOpt(){const p=pBy($('vfP').value);if(!p)return;const sz=pSizes(p);$('vfZw').hidden=!sz.length;$('vfZ').innerHTML=sz.map(z=>`<option>${esc(z)}</option>`).join('');$('vfPr').value=p.price;vfCol()}
 function vfCol(){const p=pBy($('vfP').value);if(!p)return;const hc=hasColors(p),z=pSizes(p).length?$('vfZ').value:null;$('vfCw').hidden=!hc;$('vfC').innerHTML=hc?COLORS.filter(c=>vStock(p,z,c[0])>0).map(c=>`<option>${esc(c[0])}</option>`).join(''):''}
-function vfR(){const t=VF.lines.reduce((s,l)=>s+l.pr*l.q,0);$('vfL').innerHTML=VF.lines.length?VF.lines.map((l,i)=>`<div class="row"><div style="flex:1"><b>${l.q}× ${esc(l.p.name)}</b><br><small>${[l.z&&'Talla '+esc(l.z),l.c&&esc(l.c),money(l.pr)+' c/u'].filter(Boolean).join(' · ')}</small></div><b>${money(l.pr*l.q)}</b><button type="button" class="btn red sm" data-x="${i}">Quitar</button></div>`).join('')+`<p style="text-align:right;margin:8px 0"><b class="price">Total: ${money(t)}</b></p>`:'<p class="desc">Aún no has agregado productos.</p>'}
+function vfR(){const t=VF.lines.reduce((s,l)=>s+l.pr*l.q,0);$('vfL').innerHTML=VF.lines.length?VF.lines.map((l,i)=>`<div class="row"><div style="flex:1"><b>${l.q}× ${esc(l.p.name)}</b><br><small>${[l.z&&'Talla '+esc(l.z),l.c&&esc(l.c),money(l.pr)+' c/u'].filter(Boolean).join(' · ')}</small></div><b>${money(l.pr*l.q)}</b><button type="button" class="btn red sm" data-x="${i}">Quitar</button></div>`).join('')+(()=>{const pp=$('vfPP')&&$('vfPP').checked?Math.round(t*PP/100):0;return pp?`<div style="text-align:right;margin:8px 0;display:grid;gap:3px"><span>Valor real: <b>${money(t)}</b></span><span style="color:#1a7f37;font-weight:600">Pago adelantado (−${PP}%): −${money(pp)}</span><b class="price" style="font-size:1.25em">Total a cobrar: ${money(t-pp)}</b></div>`:`<p style="text-align:right;margin:8px 0"><b class="price">Total: ${money(t)}</b></p>`})():'<p class="desc">Aún no has agregado productos.</p>'}
 $('vfP').onchange=vfOpt;$('vfZ').onchange=vfCol;$('vfX').onclick=()=>$('vf').close();
 $('vfA').onclick=()=>{const p=pBy($('vfP').value);if(!p)return vfSay('Elige un producto.');const z=pSizes(p).length?$('vfZ').value:'',c=hasColors(p)?$('vfC').value:'',q=Math.max(1,Math.floor(+$('vfQ').value||1)),pr=Math.max(0,+$('vfPr').value);
   if(hasColors(p)&&!c)return vfSay('Ese producto no tiene stock en esa talla.');
   const used=VF.lines.filter(l=>l.p.id===p.id&&l.z===z&&l.c===c).reduce((t,l)=>t+l.q,0),mx=maxOf(p,z||null,c||null);
   if(used+q>mx)return vfSay(`Solo quedan ${Math.max(0,mx-used)} unidad(es) de esa opción.`);
   const ex=VF.lines.find(l=>l.p.id===p.id&&l.z===z&&l.c===c&&l.pr===pr);if(ex)ex.q+=q;else VF.lines.push({p,z,c,q,pr});vfSay('');vfR()};
+$('vfPP').onchange=vfR;
 $('vfL').onclick=e=>{const i=e.target.dataset.x;if(i!==undefined){VF.lines.splice(+i,1);vfR()}};
 $('vfS').onclick=async()=>{if(!VF.lines.length)return vfSay('Agrega al menos un producto.');if(!sb)return vfSay('Sin conexión con la base de datos.');
   const b=$('vfS');b.disabled=true;vfSay('');
