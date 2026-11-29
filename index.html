@@ -2458,6 +2458,25 @@ html:not(#z) #ct{z-index:100001!important}
 #qv .lbq b{min-width:36px;text-align:center;font-weight:600}
 @media(max-width:700px){#qvBd,#qv{display:none!important}}
 html:not(#z)[data-pal=jr] .ppk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--chip);cursor:pointer;font-size:14px}html:not(#z)[data-pal=jr] .ppk input{width:18px;height:18px;margin-top:2px;flex:none}html:not(#z)[data-pal=jr] .ppk small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+html:not(#z)[data-pal=jr] .ppk{margin:0;padding:9px 12px;font-size:13.5px;align-items:center}
+html:not(#z)[data-pal=jr] .cpb{flex:1 1 auto;min-height:230px}
+html:not(#z)[data-pal=jr] .cpf{padding:10px 20px 12px!important;gap:6px!important;max-height:44vh;overflow:auto;flex:none}
+html:not(#z)[data-pal=jr] .cpf .ctot .r{font-size:14px;padding:1px 0}
+html:not(#z)[data-pal=jr] .cpf .ctot .tt{font-size:17px!important;margin-top:4px}
+html:not(#z)[data-pal=jr] .cpg{padding:9px 16px;margin:0}
+html:not(#z)[data-pal=jr] .cpg b{margin-bottom:6px}
+html:not(#z)[data-pal=jr] .cpg .cgl{display:none}
+html:not(#z)[data-pal=jr] .cph{padding:12px 20px!important}
+#qv .qvp .save{background:#e53935;color:#fff!important;border:0;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+#qv .qvm{position:relative}
+#qv .qvn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font:400 26px/1 sans-serif;padding:0 0 3px;cursor:pointer;opacity:0;transition:opacity .18s;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+#qv .qvn.l{left:10px}#qv .qvn.r{right:10px}
+#qv .qvm:hover .qvn,#qv .qvn:focus-visible{opacity:1}#qv .qvn:hover{background:#fff}
+#qv .qvm.one .qvn{display:none}
+#qv .qvde{margin:0;font-size:13px;line-height:1.5;color:var(--muted,#666);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+#qv .qvde[hidden]{display:none}
+#qv .qvw{width:100%;height:48px;border:0;border-radius:999px;background:#1fa855;color:#fff;font:600 16px var(--fb,inherit),sans-serif;cursor:pointer}#qv .qvw:hover{filter:brightness(1.08)}#qv .qvw:disabled{opacity:.45;cursor:not-allowed}
+#qv .qvc{margin-top:0}#qv .qvde+.qva{margin-top:auto}
 </style>
 </head>
 <body>
@@ -4224,7 +4243,7 @@ function cartRender(){
   const L=cart.map(cLine).filter(Boolean),{n,sub,tot,cd,pp,t0,ship}=cTot(L);
   ['cartN','cartNf'].forEach(id=>{$(id).textContent=n;$(id).hidden=!n});
   $('cartL').innerHTML=L.length?L.map((l,i)=>`<div class="ci"><span class="cimg">${l.img?`<img src="${esc(l.img)}" alt="">`:''}</span><div><b>${esc(l.name)}</b><small>${l.sub}</small><div class="cq"><button type="button" data-cq="-1" data-i="${i}" aria-label="Menos">−</button><span>${l.it.q}</span><button type="button" data-cq="1" data-i="${i}" aria-label="Más"${l.it.q>=l.max?' disabled':''}>+</button><button type="button" class="cx" data-cx="${i}">Quitar</button></div></div><div class="cp">${l.unit<l.list?`<s>${money(l.list*l.it.q)}</s>`:''}<b>${money(l.unit*l.it.q)}</b></div></div>`).join(''):'<p class="desc" style="padding:28px 0;text-align:center">Tu carrito está vacío.<br>Agrega productos con «Agregar al carrito».</p>';
-  $('cartT').innerHTML=L.length?(sub>tot?`<div class="r"><span>Subtotal</span><span>${money(sub)}</span></div>`:'')+(sub>t0?`<div class="r"><span>Descuento combos</span><span>-${money(sub-t0)}</span></div>`:'')+(cd?`<div class="r"><span>Cupón ${esc(DCODE.c)} (${DCODE.pct}%)</span><span>-${money(cd)}</span></div>`:'')+(pp?`<div class="r"><span>Pago adelantado (−${PP}%)</span><span>-${money(pp)}</span></div>`:'')+shipHtml(L,t0)+`<label class="ppk"><input type="checkbox" id="cartPP"${PREPAY?' checked':''}><span><b>Pago por adelantado: −${PP}% en tus gorras</b><small>Si pagas antes por Nequi, Bancolombia o transferencia. No aplica en contraentrega.</small></span></label><div class="r tt"><span>Total</span><span>${money(tot+ship)}</span></div>`:'';
+  $('cartT').innerHTML=L.length?(sub>tot?`<div class="r"><span>Subtotal</span><span>${money(sub)}</span></div>`:'')+(sub>t0?`<div class="r"><span>Descuento combos</span><span>-${money(sub-t0)}</span></div>`:'')+(cd?`<div class="r"><span>Cupón ${esc(DCODE.c)} (${DCODE.pct}%)</span><span>-${money(cd)}</span></div>`:'')+(pp?`<div class="r"><span>Pago adelantado (−${PP}%)</span><span>-${money(pp)}</span></div>`:'')+shipHtml(L,t0)+`<label class="ppk"><input type="checkbox" id="cartPP"${PREPAY?' checked':''}><span><b>Pago por adelantado: −${PP}% en tus gorras</b></span></label><div class="r tt"><span>Total</span><span>${money(tot+ship)}</span></div>`:'';
   shipBar(L);
   $('cartW').classList.toggle('dis',!L.length);$('cartK').classList.toggle('dis',!L.length);$('cartC').hidden=!L.length||!$('cartCf').hidden;if(!L.length)$('cartCf').hidden=true;
   if(L.length)$('cartW').href=wa(cMsg(L,''));else $('cartW').removeAttribute('href');cdUI()}
@@ -4798,7 +4817,7 @@ $('tRes').addEventListener('click',async e=>{const b=e.target.closest('[data-rv]
 (function(){
 const $q=id=>document.getElementById(id);
 document.addEventListener('click',e=>{const t=e.target.closest('.card .qc,#lbC,#qvC');if(!t)return;
-  window.__flyT=Date.now();window.__flySrc=t.classList.contains('qc')?(t.closest('.ph')||t):t.id==='lbC'?($q('lbI')||t):t.id==='qvC'?($q('qvI')||t):t},true);
+  window.__flyT=Date.now();window.__flySrc=t.querySelector('svg')||t},true);
 window.flyToCart=function(it){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
@@ -4824,12 +4843,16 @@ const pcOK=()=>matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px
 function qvBuild(){if(qvEl)return;
   qvBd=document.createElement('div');qvBd.id='qvBd';qvBd.hidden=true;document.body.appendChild(qvBd);
   qvEl=document.createElement('div');qvEl.id='qv';qvEl.setAttribute('role','dialog');qvEl.setAttribute('aria-modal','true');qvEl.setAttribute('aria-label','Vista rápida del producto');qvEl.hidden=true;
-  qvEl.innerHTML='<button type="button" class="qvx" id="qvX" aria-label="Cerrar">×</button><div class="qvl"><div class="qvm"><img id="qvI" alt="" draggable="false"></div><div class="qvt" id="qvTh"></div></div><div class="qvr"><h3 id="qvN"></h3><div class="qvp" id="qvP"></div><div id="qvO"></div><div class="qva"><span class="lbq" role="group" aria-label="Cantidad"><button type="button" id="qvQm" aria-label="Menos">−</button><b id="qvQn">1</b><button type="button" id="qvQp" aria-label="Más unidades">+</button></span></div><button type="button" class="qvc" id="qvC">Añadir al carrito</button><button type="button" class="qvd" id="qvD">Todos los detalles ›</button></div>';
+  qvEl.innerHTML='<button type="button" class="qvx" id="qvX" aria-label="Cerrar">×</button><div class="qvl"><div class="qvm"><img id="qvI" alt="" draggable="false"><button type="button" class="qvn l" id="qvPv" aria-label="Foto anterior">‹</button><button type="button" class="qvn r" id="qvNx" aria-label="Foto siguiente">›</button></div><div class="qvt" id="qvTh"></div></div><div class="qvr"><h3 id="qvN"></h3><div class="qvp" id="qvP"></div><div id="qvO"></div><p class="qvde" id="qvDe"></p><div class="qva"><span class="lbq" role="group" aria-label="Cantidad"><button type="button" id="qvQm" aria-label="Menos">−</button><b id="qvQn">1</b><button type="button" id="qvQp" aria-label="Más unidades">+</button></span></div><button type="button" class="qvc" id="qvC">Añadir al carrito</button><button type="button" class="qvw" id="qvW">Pedir por WhatsApp</button><button type="button" class="qvd" id="qvD">Todos los detalles ›</button></div>';
   document.body.appendChild(qvEl);
   qvBd.addEventListener('click',qvClose);$q('qvX').onclick=qvClose;
   $q('qvD').onclick=()=>{const id=QV.p&&QV.p.id;qvClose();if(id!=null)lbOpen(id)};
   $q('qvTh').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;QV.k=+b.dataset.k;qvImg()};
   $q('qvO').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.s!==undefined)QV.z=b.dataset.s;else if(b.dataset.col)QV.c=b.dataset.col;else return;qvOpts()};
+  const qvGo=d=>{const n=imgs(QV.p).length;if(n<2)return;QV.k=(QV.k+d+n)%n;qvImg()};
+  $q('qvPv').onclick=()=>qvGo(-1);$q('qvNx').onclick=()=>qvGo(1);
+  document.addEventListener('keydown',e=>{if(!qvEl||qvEl.hidden)return;if(e.key==='ArrowLeft')qvGo(-1);else if(e.key==='ArrowRight')qvGo(1)});
+  $q('qvW').onclick=()=>{const p=QV.p;if(!p||!isAv(p))return;const z=QV.z||'',col=QV.c||'',q=QV.q||1,code=newCode();saveOrder({code,type:'producto',qty:q,items:[ordItem(p,z,col,q)],subtotal:+p.price*q,discount:0,total:+p.price*q});window.open(wa(prodMsg(p,z,col,code,q)),'_blank','noopener')};
   $q('qvQm').onclick=()=>{QV.q=Math.max(1,(QV.q||1)-1);qvOpts()};
   $q('qvQp').onclick=()=>{QV.q=(QV.q||1)+1;qvOpts()};
   $q('qvC').onclick=()=>{const p=QV.p;if(!p||!isAv(p))return;const z=QV.z||'',col=QV.c||'';
@@ -4837,17 +4860,17 @@ function qvBuild(){if(qvEl)return;
     qvOpts()};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qvEl&&!qvEl.hidden)qvClose()})}
 function qvImg(){const A=imgs(QV.p),i=$q('qvI');i.src=A[QV.k]||A[0]||'';i.style.visibility=(A[QV.k]||A[0])?'visible':'hidden';
-  $q('qvTh').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('a',j===QV.k))}
+  $q('qvTh').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('a',j===QV.k));qvEl.querySelector('.qvm').classList.toggle('one',A.length<2)}
 function qvOpts(){const p=QV.p,hv=hasVar(p),hc=hasColors(p),sz=pSizes(p),zOk=z=>!hv||left(p,z,null)>0;
   if(QV.z===null||(sz.length&&QV.z&&!zOk(QV.z)&&sz.some(zOk)))QV.z=sz.find(zOk)||sz[0]||'';
   const zf=sz.length?QV.z:null;if(hc){const ok=c=>left(p,zf,c)>0;if(!QV.c||!ok(QV.c))QV.c=(COLORS.find(k=>ok(k[0]))||[''])[0]}
   $q('qvO').innerHTML=(sz.length?'<div class="sizes" role="group" aria-label="Talla">'+sz.map(z=>{const off=!zOk(z);return '<button type="button" data-s="'+esc(z)+'" class="'+(z===QV.z?'on':'')+(off?' off':'')+'"'+(off?' disabled':'')+'>'+esc(z)+'</button>'}).join('')+'</div>':'')+(hc?swHtml('',QV.c,c=>left(p,zf,c)>0):'');
   const mx=maxLeftLB(p,sz.length?QV.z:null,hc?QV.c:null);QV.q=Math.max(1,Math.min(QV.q||1,Math.max(1,mx)));
   $q('qvQn').textContent=QV.q;$q('qvQm').disabled=QV.q<=1;$q('qvQp').disabled=QV.q>=mx;
-  const av=isAv(p)&&left(p,null,null)>0;$q('qvC').disabled=!av;$q('qvC').textContent=isAv(p)?(av?'Añadir al carrito':'Sin stock disponible'):'Agotado'}
+  const av=isAv(p)&&left(p,null,null)>0;$q('qvC').disabled=!av;$q('qvW').disabled=!isAv(p);$q('qvC').textContent=isAv(p)?(av?'Añadir al carrito':'Sin stock disponible'):'Agotado'}
 window.qvOpen=function(id){if(!pcOK())return false;const p=products.find(x=>String(x.id)===String(id));if(!p)return false;qvBuild();
   QV={p,z:null,c:'',q:1,k:0};const d=discPct(p),A=imgs(p);
-  $q('qvN').textContent=p.name||'';
+  $q('qvN').textContent=p.name||'';{let t='';try{t=p.description?descText(p.description):''}catch(_){}$q('qvDe').textContent=t;$q('qvDe').hidden=!t}
   $q('qvP').innerHTML='<span class="price">'+money(p.price)+(d?'<span class="old">'+money(p.compare_price)+'</span><span class="save">-'+d+'%</span>':'')+'</span>';
   $q('qvTh').innerHTML=A.length>1?A.map((u,k)=>'<button type="button" data-k="'+k+'" aria-label="Foto '+(k+1)+'"><img src="'+esc(u)+'" alt="" draggable="false"></button>').join(''):'';
   qvImg();qvOpts();qvBd.hidden=false;qvEl.hidden=false;document.body.style.overflow='hidden';
