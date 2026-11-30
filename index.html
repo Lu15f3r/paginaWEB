@@ -4905,7 +4905,7 @@ $('tRes').addEventListener('click',async e=>{const b=e.target.closest('[data-rv]
 /* ===== Efecto "vuela al carrito" + Vista rápida (solo PC) ===== */
 (function(){
 const $q=id=>document.getElementById(id);
-document.addEventListener('click',e=>{const t=e.target.closest('button,a,[role=button],.btn');if(!t||t.closest('#cartL'))return;
+document.addEventListener('click',e=>{if(!e.isTrusted)return;const t=e.target.closest('button,a,[role=button],.btn');if(!t||t.closest('#cartL'))return;
   window.__flyT=Date.now();window.__flySrc=t.querySelector('svg')||t},true);
 window.flyToCart=function(it){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
